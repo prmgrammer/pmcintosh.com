@@ -12,7 +12,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.14"
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/tilt-neon": "^5.3.1",
+    "astro": "^7.4.14",
+    "glyph-nitor": "^0.1.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

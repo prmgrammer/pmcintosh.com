@@ -1,0 +1,41 @@
+:root {
+  /* Colour */
+  --night: #120c2b;
+  --text: #ece6ff;
+  --body: #d9d1f5;
+  --muted: #b4a9d9;
+  --tube-off: #2a2148;
+  --letter-off: #3d2a52;
+  --cyan: #36f1ff;
+  --cyan-core: #c9fcff;
+  --cyan-text: #e4fdff;
+  --tube: #ff3ea5;
+  --tube-core: #ffc6e4;
+  --letter-on: #ffe9f4;
+
+  /* Glow: layered shadows in the tube colour */
+  --glow-letter: 0 0 4px var(--tube), 0 0 12px var(--tube), 0 0 28px var(--tube), 0 0 60px var(--tube);
+  --glow-frame: 0 0 4px var(--cyan), 0 0 12px var(--cyan), 0 0 26px var(--cyan);
+  --glow-wordmark: 0 0 6px var(--cyan), 0 0 16px var(--cyan);
+
+  /* Type */
+  --font-display: 'Tilt Neon', sans-serif;
+  --font-ui: 'Chakra Petch', system-ui, sans-serif;
+  --size-name: clamp(56px, 10.5vw, 156px);
+  --size-subline: clamp(24px, 3.2vw, 40px);
+  --size-sign: 36px;
+  --size-title: 30px;
+
+  /* Layout */
+  --page-max: 1200px;
+  --page-pad: 48px;
+  --frame-pad: 32px 40px;
+  --tube-width: 3px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --page-pad: 22px;
+    --frame-pad: 28px 22px;
+  }
+}

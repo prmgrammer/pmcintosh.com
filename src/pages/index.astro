@@ -1,14 +1,352 @@
 ---
+import Base from '../layouts/Base.astro';
+
+const work = [
+  {
+    title: 'ER wait times',
+    text: 'Live emergency wait estimates on the LHSC and SJHC public sites, recalculated every 15 minutes from Cerner data, with anomaly alerts and a manual fallback.',
+    stack: 'Laravel, Cerner',
+  },
+  {
+    title: 'eBlue',
+    text: 'A pharmacy forms platform with full revision history, carrying hundreds of thousands of submissions migrated from the system it replaced.',
+    stack: 'Laravel, CKEditor',
+  },
+  {
+    title: 'Careers in a week',
+    text: 'A stand-in careers site, built alone in seven days when the main one went down, moving postings and applications in and out of PeopleSoft.',
+    stack: 'Drupal, Webforms',
+  },
+  {
+    title: 'Label printing',
+    text: "Inventory databases wired to BarTender, so staff across the region's hospitals pick a group of products and print every label at once.",
+    stack: 'Laravel, BarTender',
+  },
+];
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Paul McIntosh</title>
-  </head>
-  <body>
-    <h1>Paul McIntosh</h1>
-  </body>
-</html>
+<Base>
+  <section class="hero">
+    <h1 class="name"><nitor-text id="name" ignite>Paul McIntosh</nitor-text></h1>
+    <p class="subline">builds the web systems hospitals run on</p>
+    <p class="intro">
+      Seven years building and running the web systems behind London, Ontario's two hospitals, from
+      live emergency wait times to pharmacy forms. Off the clock I run Arch Linux, make games in Godot,
+      and wrote every neon effect on this page.
+    </p>
+    <p class="hint" hidden>Point at a letter to knock its tube loose.</p>
+  </section>
+
+  <nitor-frame id="work" class="frame frame-cyan work" heading="h2" trace-on-view after="name">
+    <section aria-labelledby="work-title">
+      <h2 id="work-title" class="sign">Selected work</h2>
+      <ul class="rows">
+        {
+          work.map(({ title, text, stack }) => (
+            <li class="row">
+              <h3 class="row-title">{title}</h3>
+              <p class="row-text">{text}</p>
+              <p class="row-stack">
+                <span class="sr-only">Stack: </span>
+                {stack}
+              </p>
+              <span class="row-tube" aria-hidden="true" />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </nitor-frame>
+
+  <nitor-frame class="frame frame-tube build" color="#FF3EA5" core-color="#FFC6E4" trace-on-view after="name">
+    <section aria-labelledby="build-title">
+      <h2 id="build-title" class="sr-only">Now building</h2>
+      <div class="projects">
+        <div class="project">
+          <h3 class="project-title">Gyroll</h3>
+          <p>
+            A Godot game in development, headed to Steam under Procompile, my game studio.
+            <a href="https://procompile.com">procompile.com</a>
+          </p>
+        </div>
+        <div class="project">
+          <h3 class="project-title">Nitor</h3>
+          <p>
+            The open-source effect library that lights the letters and tubes on this page, with screen
+            reader text and reduced motion built in.
+            <a href="https://github.com/prmgrammer/glyph-nitor">Source on GitHub</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </nitor-frame>
+
+  <nitor-frame id="contact" class="frame frame-cyan contact" trace-on-view after="name">
+    <section aria-labelledby="contact-title">
+      <h2 id="contact-title" class="sr-only">Contact</h2>
+      <div class="contact-body">
+        <p class="email">Email <a href="mailto:mail@pmcintosh.com">mail@pmcintosh.com</a></p>
+        <p class="profiles">
+          <a href="https://linkedin.com/in/prmgrammer">LinkedIn</a>
+          <a href="https://github.com/prmgrammer">GitHub</a>
+        </p>
+      </div>
+    </section>
+  </nitor-frame>
+</Base>
+
+<script>
+  import 'glyph-nitor/elements';
+
+  // The hint only makes sense where the letters can be knocked.
+  document.querySelector<HTMLElement>('.hint')?.removeAttribute('hidden');
+
+  // The subline lights as one block once the name has finished igniting.
+  const subline = document.querySelector<HTMLElement>('.subline');
+  const name = document.querySelector('nitor-text');
+  if (subline && name) {
+    subline.classList.add('is-off');
+    void name.whenLit().then(() => subline.classList.remove('is-off'));
+  }
+</script>
+
+<style>
+  /* Hero */
+  .hero {
+    padding: 128px 0 104px;
+  }
+
+  .name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--size-name);
+    line-height: 1.02;
+    /* The lit state, for before and without the script. */
+    color: var(--letter-on);
+    text-shadow: var(--glow-letter);
+  }
+
+  .subline {
+    margin: 18px 0 0;
+    font-family: var(--font-display);
+    font-size: var(--size-subline);
+    line-height: 1.3;
+    color: var(--cyan-text);
+    text-shadow: 0 0 6px var(--cyan), 0 0 16px var(--cyan), 0 0 34px rgb(54 241 255 / 0.7);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .subline.is-off {
+      color: #2c3b55;
+      text-shadow: none;
+    }
+  }
+
+  .intro {
+    margin: 48px 0 0;
+    max-width: 640px;
+    font-size: 20px;
+    color: var(--body);
+  }
+
+  .hint {
+    margin: 16px 0 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce), (hover: none) {
+    .hint {
+      display: none;
+    }
+  }
+
+  /* Frames */
+  .frame {
+    --frame-color: var(--cyan);
+    --frame-core: var(--cyan-core);
+    position: relative;
+    margin-top: 88px;
+    padding: var(--frame-pad);
+  }
+
+  .frame-tube {
+    --frame-color: var(--tube);
+    --frame-core: var(--tube-core);
+  }
+
+  /* Lit tubes drawn in CSS until Nitor takes over (and with JavaScript off). */
+  .frame:not([data-nitor-frame]) {
+    border-radius: 3px;
+    box-shadow:
+      inset 0 0 0 var(--tube-width) var(--frame-core),
+      0 0 4px var(--frame-color),
+      0 0 12px var(--frame-color),
+      0 0 26px var(--frame-color);
+  }
+
+  .sign {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--size-sign);
+    line-height: 1.2;
+    color: var(--cyan-text);
+    text-shadow: 0 0 6px var(--cyan), 0 0 18px var(--cyan);
+  }
+
+  /* Selected work */
+  .work {
+    margin-top: 0;
+    padding: 40px 44px 20px;
+  }
+
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr);
+    gap: 32px;
+    align-items: baseline;
+    padding: 26px 0;
+  }
+
+  .row-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--size-title);
+    line-height: 1.15;
+    color: var(--cyan-text);
+    text-shadow: 0 0 6px rgb(54 241 255 / 0.8), 0 0 18px rgb(54 241 255 / 0.45);
+  }
+
+  .row:hover .row-title {
+    text-shadow: -3px 0 var(--tube), 3px 0 var(--cyan), 0 0 18px rgb(54 241 255 / 0.5);
+  }
+
+  .row-text,
+  .row-stack {
+    margin: 0;
+  }
+
+  .row-text {
+    font-size: 17px;
+    color: var(--body);
+  }
+
+  .row-stack {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .row-tube {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--tube-off);
+    pointer-events: none;
+  }
+
+  .row:hover .row-tube {
+    background: var(--tube-core);
+    box-shadow: 0 0 4px var(--tube), 0 0 12px var(--tube), 0 0 24px var(--tube);
+  }
+
+  /* Stutter 1,0,1,1 at 55 ms a step. The tube is thin enough to be exempt from WCAG 2.3.1. */
+  @media (prefers-reduced-motion: no-preference) {
+    .row:hover .row-tube {
+      animation: row-stutter 220ms step-end;
+    }
+  }
+
+  @keyframes row-stutter {
+    25% {
+      background: var(--tube-off);
+      box-shadow: none;
+    }
+    50% {
+      background: var(--tube-core);
+      box-shadow: 0 0 4px var(--tube), 0 0 12px var(--tube), 0 0 24px var(--tube);
+    }
+  }
+
+  /* Now building */
+  .projects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 48px;
+  }
+
+  .project {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+
+  .project-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--letter-on);
+    text-shadow: 0 0 6px var(--tube), 0 0 16px var(--tube);
+  }
+
+  .project p {
+    margin: 10px 0 0;
+    font-size: 17px;
+    color: var(--body);
+  }
+
+  /* Contact */
+  .contact-body {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+  }
+
+  .email {
+    margin: 0;
+    font-size: clamp(24px, 3.2vw, 36px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: #fff;
+    overflow-wrap: anywhere;
+  }
+
+  .profiles {
+    display: flex;
+    gap: 24px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 760px) {
+    .hero {
+      padding: 72px 0 64px;
+    }
+
+    .work {
+      padding: var(--frame-pad);
+    }
+
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+  }
+</style>

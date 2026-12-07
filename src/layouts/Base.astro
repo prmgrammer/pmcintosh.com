@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Paul McIntosh',
+  description = 'Paul McIntosh builds the web systems hospitals run on.',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const nav = [
+  { href: '/#work', label: 'Work' },
+  { href: '/resume', label: 'Resume' },
+  { href: 'https://prmgrammer.com', label: 'Writing' },
+  { href: 'https://procompile.com', label: 'Games' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#120C2B" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="wordmark" href="/">pmcintosh</a>
+        <nav aria-label="Main">
+          {
+            nav.map(({ href, label }) => (
+              <a href={href} aria-current={href === path ? 'page' : undefined}>
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+      </header>
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 10;
+    padding: 8px 14px;
+    background: var(--night);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+
+  .skip:focus-visible {
+    transform: none;
+  }
+
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: 24px;
+    text-decoration: none;
+    color: var(--cyan-text);
+    text-shadow: var(--glow-wordmark);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  nav a[aria-current='page'] {
+    color: var(--cyan-text);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>
