@@ -31,6 +31,8 @@
   --page-pad: 48px;
   --frame-pad: 32px 40px;
   --tube-width: 3px;
+  /* Keep in step with the radius attribute on each <nitor-frame>. */
+  --frame-radius: 16px;
 }
 
 @media (max-width: 760px) {

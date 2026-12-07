@@ -37,7 +37,7 @@ const work = [
     <p class="hint" hidden>Point at a letter to knock its tube loose.</p>
   </section>
 
-  <nitor-frame id="work" class="frame frame-cyan work" heading="h2" trace-on-view after="name">
+  <nitor-frame id="work" class="frame frame-cyan work" radius="16" heading="h2" trace-on-view after="name">
     <section aria-labelledby="work-title">
       <h2 id="work-title" class="sign">Selected work</h2>
       <ul class="rows">
@@ -58,7 +58,7 @@ const work = [
     </section>
   </nitor-frame>
 
-  <nitor-frame class="frame frame-tube build" color="#FF3EA5" core-color="#FFC6E4" trace-on-view after="name">
+  <nitor-frame class="frame frame-tube build" radius="16" color="#FF3EA5" core-color="#FFC6E4" trace-on-view after="name">
     <section aria-labelledby="build-title">
       <h2 id="build-title" class="sr-only">Now building</h2>
       <div class="projects">
@@ -81,7 +81,7 @@ const work = [
     </section>
   </nitor-frame>
 
-  <nitor-frame id="contact" class="frame frame-cyan contact" trace-on-view after="name">
+  <nitor-frame id="contact" class="frame frame-cyan contact" radius="16" trace-on-view after="name">
     <section aria-labelledby="contact-title">
       <h2 id="contact-title" class="sr-only">Contact</h2>
       <div class="contact-body">
@@ -178,7 +178,7 @@ const work = [
 
   /* Lit tubes drawn in CSS until Nitor takes over (and with JavaScript off). */
   .frame:not([data-nitor-frame]) {
-    border-radius: 3px;
+    border-radius: var(--frame-radius);
     box-shadow:
       inset 0 0 0 var(--tube-width) var(--frame-core),
       0 0 4px var(--frame-color),
