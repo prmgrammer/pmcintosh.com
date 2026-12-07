@@ -1,0 +1,227 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Base from '../layouts/Base.astro';
+import { Content } from '../content/resume.md';
+
+// Paul exports the PDF from his resume doc into public/. Only offer it once it's there.
+const hasPdf = existsSync(join(process.cwd(), 'public', 'resume.pdf'));
+---
+
+<Base
+  title="Resume · Paul McIntosh"
+  description="Resume of Paul McIntosh, software analyst and full-stack web developer."
+>
+  {
+    hasPdf && (
+      <a slot="nav-note" class="bubble" href="/resume.pdf" download="Paul-McIntosh-Resume.pdf">
+        Download PDF
+      </a>
+    )
+  }
+  <article class="resume">
+    {
+      hasPdf && (
+        <p class="download">
+          <a href="/resume.pdf" download="Paul-McIntosh-Resume.pdf">
+            Download PDF
+          </a>
+        </p>
+      )
+    }
+    <Content />
+  </article>
+</Base>
+
+<style>
+  /*
+   * Desktop: the download hangs off the Resume nav link as a speech bubble.
+   * Mobile: it's a button under the contact line instead. Only one of the two
+   * is displayed at a time, so assistive tech only ever finds one.
+   */
+  .bubble {
+    position: absolute;
+    top: calc(100% + 16px);
+    left: 50%;
+    padding: 8px 16px;
+    border: 2px solid var(--cyan-core);
+    border-radius: 3px;
+    background: var(--night);
+    color: var(--cyan-text);
+    font-size: 15px;
+    text-decoration: none;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    /* drop-shadow follows the outline, tail included. */
+    filter: drop-shadow(0 0 3px var(--cyan)) drop-shadow(0 0 8px rgb(54 241 255 / 0.6));
+  }
+
+  /* The tail: a square turned 45°, its lower half hiding the bubble's top border. */
+  .bubble::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border-top: 2px solid var(--cyan-core);
+    border-left: 2px solid var(--cyan-core);
+    border-top-left-radius: 2px;
+    background: var(--night);
+    transform: rotate(45deg);
+  }
+
+  .bubble:hover {
+    color: #fff;
+    filter: drop-shadow(0 0 4px var(--cyan)) drop-shadow(0 0 14px var(--cyan));
+  }
+
+  /*
+   * A single-column grid so the mobile button can be placed under the contact
+   * line. Grid margins don't collapse, so only top margins are used.
+   */
+  .resume {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 800px;
+    padding: 88px 0 0;
+  }
+
+  .resume > .download {
+    display: none;
+    grid-row: 4;
+    justify-self: start;
+    margin: 24px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .download a {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 2px solid var(--cyan-core);
+    border-radius: 3px;
+    color: var(--cyan-text);
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 0 6px var(--cyan), inset 0 0 6px rgb(54 241 255 / 0.35);
+  }
+
+  .download a:hover {
+    color: #fff;
+    box-shadow: var(--glow-frame), inset 0 0 10px rgb(54 241 255 / 0.5);
+  }
+
+  /* The markdown renders without scoped classes, so these reach it with :global. */
+  .resume :global(h1) {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 1.05;
+    color: var(--letter-on);
+    text-shadow: var(--glow-letter);
+  }
+
+  /* Title line */
+  .resume :global(h1 + p) {
+    margin: 20px 0 0;
+    font-size: 20px;
+    color: var(--cyan-text);
+  }
+
+  .resume :global(h1 + p strong) {
+    font-weight: 600;
+  }
+
+  /* Contact line */
+  .resume :global(h1 + p + p) {
+    margin: 8px 0 0;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  .resume :global(h2) {
+    position: relative;
+    margin: 72px 0 0;
+    padding-bottom: 12px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--size-sign);
+    line-height: 1.2;
+    color: var(--cyan-text);
+    text-shadow: 0 0 6px var(--cyan), 0 0 18px var(--cyan);
+  }
+
+  /* A lit tube under each section sign. Static, so nothing flickers. */
+  .resume :global(h2)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--cyan-core);
+    box-shadow: var(--glow-frame);
+    pointer-events: none;
+  }
+
+  .resume :global(h3) {
+    margin: 48px 0 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  /* Place and dates under a role */
+  .resume :global(h3 + p) {
+    margin: 4px 0 0;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  .resume :global(p) {
+    margin: 16px 0 0;
+    color: var(--body);
+  }
+
+  .resume :global(strong) {
+    color: var(--text);
+  }
+
+  .resume :global(ul) {
+    margin: 12px 0 0;
+    padding-left: 1.2em;
+    color: var(--body);
+  }
+
+  .resume :global(li) {
+    margin-top: 10px;
+  }
+
+  .resume :global(li::marker) {
+    color: var(--tube);
+  }
+
+  /* After the rules above so it wins: the gap under each section sign. */
+  .resume :global(h2 + *) {
+    margin-top: 24px;
+  }
+
+  @media (max-width: 760px) {
+    .resume {
+      padding-top: 64px;
+    }
+
+    .bubble {
+      display: none;
+    }
+
+    .resume > .download {
+      display: block;
+    }
+  }
+</style>
