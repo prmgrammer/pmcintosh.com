@@ -1,0 +1,134 @@
+---
+/**
+ * The email address on the left and the LinkedIn and GitHub pills on the
+ * right: the site footer, and the home page's contact row. With `sign`, the
+ * slotted neon sign takes the address's place while there's room for it beside
+ * the pills. Only one of the two is ever displayed, so assistive tech finds one.
+ */
+interface Props {
+  sign?: boolean;
+}
+
+const { sign = false } = Astro.props;
+const email = 'mail@pmcintosh.com';
+---
+
+<div class="contact-row">
+  <div class:list={['contact-links', { 'has-sign': sign }]}>
+    {sign && <div class="sign-slot"><slot /></div>}
+    <a class="email-link" href={`mailto:${email}`}>{email}</a>
+    <!-- Pills like the header's, from Aditus's stylesheet; never collapsed. -->
+    <aditus-nav class="profiles" collapse="never" no-current>
+      <ul>
+        <li><a href="https://linkedin.com/in/prmgrammer">LinkedIn</a></li>
+        <li><a href="https://github.com/prmgrammer">GitHub</a></li>
+      </ul>
+    </aditus-nav>
+  </div>
+</div>
+
+<style>
+  .contact-row {
+    container: contact / inline-size;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+  }
+
+  .email-link {
+    font-size: 16px;
+    font-weight: 600;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Outlined at rest, unlike the header's, since they're the section's actions. On the right, even when they wrap. */
+  .profiles {
+    margin-left: auto;
+    --aditus-gap: 12px;
+    --aditus-border-color: var(--cyan-core);
+    --aditus-shadow: 0 0 6px var(--cyan-glow);
+    --aditus-color: var(--cyan-text);
+    font-size: 16px;
+  }
+
+  .sign-slot {
+    display: none;
+  }
+
+  /*
+   * Small phones: smaller text and pills, so the address and pills share a row
+   * from about 360px wide. The sign's layouts below set their own sizes.
+   */
+  @container contact (width < 380px) {
+    .contact-links {
+      gap: 12px;
+    }
+
+    .email-link {
+      font-size: 14px;
+    }
+
+    .profiles {
+      --aditus-gap: 8px;
+      --aditus-padding: 0 0.75em;
+      font-size: 14px;
+    }
+  }
+
+  /*
+   * The sign (about 180px at its smallest) shows while it fits beside the
+   * pills, stacked (about 100px). Narrower than that, the address takes its place.
+   */
+  @container contact (width >= 310px) {
+    .has-sign {
+      flex-wrap: nowrap;
+      gap: 24px;
+    }
+
+    .has-sign .sign-slot {
+      display: block;
+    }
+
+    .has-sign .email-link {
+      display: none;
+    }
+
+    .has-sign .profiles {
+      --aditus-gap: 8px;
+      --aditus-padding: 0 1em;
+      font-size: 16px;
+    }
+
+    .has-sign .profiles ul {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    /* Stacked pills share one width. */
+    .has-sign .profiles a {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+
+  /* Room for the pills side by side (about 195px) beside the sign. */
+  @container contact (width >= 420px) {
+    .has-sign {
+      gap: 24px 32px;
+    }
+
+    .has-sign .profiles {
+      --aditus-gap: 12px;
+    }
+
+    .has-sign .profiles ul {
+      flex-direction: row;
+    }
+  }
+</style>

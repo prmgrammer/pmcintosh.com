@@ -1,22 +1,48 @@
+/*
+ * Two themes: the neon sign at night (dark) and the same sign by day (light).
+ * Each colour is light-dark(day, night), picked by `color-scheme`. Torreo sets
+ * that on <html> from the reader's choice; without JavaScript the page follows
+ * the system setting.
+ */
 :root {
-  /* Colour */
-  --night: #120c2b;
-  --text: #ece6ff;
-  --body: #d9d1f5;
-  --muted: #b4a9d9;
-  --tube-off: #2a2148;
-  --letter-off: #3d2a52;
-  --cyan: #36f1ff;
-  --cyan-core: #c9fcff;
-  --cyan-text: #e4fdff;
-  --tube: #ff3ea5;
-  --tube-core: #ffc6e4;
-  --letter-on: #ffe9f4;
+  color-scheme: light dark;
 
-  /* Glow: layered shadows in the tube colour */
-  --glow-letter: 0 0 4px var(--tube), 0 0 12px var(--tube), 0 0 28px var(--tube), 0 0 60px var(--tube);
-  --glow-frame: 0 0 4px var(--cyan), 0 0 12px var(--cyan), 0 0 26px var(--cyan);
-  --glow-wordmark: 0 0 6px var(--cyan), 0 0 16px var(--cyan);
+  /* Colour */
+  --bg: light-dark(#cbe5ea, #120c2b);
+  --text: light-dark(#120c2b, #ece6ff);
+  --body: light-dark(#2a2148, #d9d1f5);
+  --muted: light-dark(#463d66, #b4a9d9);
+  --strong: light-dark(#120c2b, #ffffff);
+  --tube-off: light-dark(#9fbfc6, #2a2148);
+  --letter-off: light-dark(#a3bfc5, #3d2a52);
+  --sign-off: light-dark(#a3bfc5, #2c3b55);
+  --cyan: light-dark(#005f6b, #36f1ff);
+  --cyan-core: light-dark(#0089a0, #c9fcff);
+  --cyan-text: light-dark(#00434b, #e4fdff);
+  /* Large lettering only (24px and up), which needs 3:1, so by day it can be brighter. */
+  --cyan-neon: light-dark(#00869a, #e4fdff);
+  --cyan-fill: light-dark(#005f6b, #c9fcff);
+  --tube: light-dark(#a1005a, #ff3ea5);
+  --tube-core: light-dark(#e0158a, #ffc6e4);
+  --letter-on: light-dark(#e0158a, #ffe9f4);
+
+  /* Glow colours: full strength at night, softer by day. */
+  --cyan-glow: light-dark(rgb(0 190 215 / 0.6), #36f1ff);
+  --cyan-haze: light-dark(rgb(0 190 215 / 0.35), rgb(54 241 255 / 0.5));
+  --tube-glow: light-dark(rgb(255 40 160 / 0.55), #ff3ea5);
+
+  /*
+   * Glow: layered shadows in the tube colour. These are the spec's layers at
+   * 65%, matching Nitor's glow="0.65", so the static lit state matches the
+   * animated one.
+   */
+  --glow-letter:
+    0 0 2.6px var(--tube-glow), 0 0 7.8px var(--tube-glow), 0 0 18.2px var(--tube-glow),
+    0 0 39px var(--tube-glow);
+  --glow-frame: 0 0 2.6px var(--cyan-glow), 0 0 7.8px var(--cyan-glow), 0 0 16.9px var(--cyan-glow);
+  --glow-sign: 0 0 4px var(--cyan-glow), 0 0 12px var(--cyan-glow);
+  --glow-subline: 0 0 4px var(--cyan-glow), 0 0 12px var(--cyan-glow), 0 0 24px var(--cyan-haze);
+  --glow-wordmark: 0 0 4px var(--cyan-glow), 0 0 12px var(--cyan-glow);
 
   /* Type */
   --font-display: 'Tilt Neon', sans-serif;
@@ -28,16 +54,28 @@
 
   /* Layout */
   --page-max: 1200px;
-  --page-pad: 48px;
+  /*
+   * 48px from 800px wide down to 22px on small phones, shrinking smoothly. A
+   * step would hand the header extra room as the window narrows, and the menu,
+   * which picks its layout by measuring that room, would flip back and forth.
+   */
+  --page-pad: clamp(22px, 6vw, 48px);
   --frame-pad: 32px 40px;
   --tube-width: 3px;
   /* Keep in step with the radius attribute on each <nitor-frame>. */
   --frame-radius: 16px;
 }
 
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 @media (max-width: 760px) {
   :root {
-    --page-pad: 22px;
     --frame-pad: 28px 22px;
   }
 }

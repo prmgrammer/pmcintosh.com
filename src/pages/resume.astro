@@ -1,43 +1,32 @@
 ---
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import Base from '../layouts/Base.astro';
 import { Content } from '../content/resume.md';
-
-// Paul exports the PDF from his resume doc into public/. Only offer it once it's there.
-const hasPdf = existsSync(join(process.cwd(), 'public', 'resume.pdf'));
 ---
 
 <Base
   title="Resume · Paul McIntosh"
   description="Resume of Paul McIntosh, software analyst and full-stack web developer."
 >
-  {
-    hasPdf && (
-      <a slot="nav-note" class="bubble" href="/resume.pdf" download="Paul-McIntosh-Resume.pdf">
+  <a slot="nav-note" class="bubble" href="/resume.pdf" download="Paul-McIntosh-Resume.pdf">
+    Download PDF
+  </a>
+  <article class="resume">
+    <p class="download">
+      <a href="/resume.pdf" download="Paul-McIntosh-Resume.pdf">
         Download PDF
       </a>
-    )
-  }
-  <article class="resume">
-    {
-      hasPdf && (
-        <p class="download">
-          <a href="/resume.pdf" download="Paul-McIntosh-Resume.pdf">
-            Download PDF
-          </a>
-        </p>
-      )
-    }
+    </p>
     <Content />
   </article>
 </Base>
 
 <style>
   /*
-   * Desktop: the download hangs off the Resume nav link as a speech bubble.
-   * Mobile: it's a button under the contact line instead. Only one of the two
-   * is displayed at a time, so assistive tech only ever finds one.
+   * With the full nav pills, the download hangs off the Resume pill as a
+   * speech bubble. Once the nav goes compact or folds into the menu shade, it's
+   * a button under the contact line instead. Aditus marks its layout on the
+   * header's aditus-nav; without JavaScript, the 760px rule below decides. Only
+   * one of the two is displayed at a time, so assistive tech only ever finds one.
    */
   .bubble {
     position: absolute;
@@ -46,14 +35,14 @@ const hasPdf = existsSync(join(process.cwd(), 'public', 'resume.pdf'));
     padding: 8px 16px;
     border: 2px solid var(--cyan-core);
     border-radius: 3px;
-    background: var(--night);
+    background: var(--bg);
     color: var(--cyan-text);
     font-size: 15px;
     text-decoration: none;
     white-space: nowrap;
     transform: translateX(-50%);
     /* drop-shadow follows the outline, tail included. */
-    filter: drop-shadow(0 0 3px var(--cyan)) drop-shadow(0 0 8px rgb(54 241 255 / 0.6));
+    filter: drop-shadow(0 0 3px var(--cyan-glow)) drop-shadow(0 0 8px var(--cyan-haze));
   }
 
   /* The tail: a square turned 45°, its lower half hiding the bubble's top border. */
@@ -68,13 +57,13 @@ const hasPdf = existsSync(join(process.cwd(), 'public', 'resume.pdf'));
     border-top: 2px solid var(--cyan-core);
     border-left: 2px solid var(--cyan-core);
     border-top-left-radius: 2px;
-    background: var(--night);
+    background: var(--bg);
     transform: rotate(45deg);
   }
 
   .bubble:hover {
-    color: #fff;
-    filter: drop-shadow(0 0 4px var(--cyan)) drop-shadow(0 0 14px var(--cyan));
+    color: var(--strong);
+    filter: drop-shadow(0 0 4px var(--cyan-glow)) drop-shadow(0 0 12px var(--cyan-glow));
   }
 
   /*
@@ -105,12 +94,12 @@ const hasPdf = existsSync(join(process.cwd(), 'public', 'resume.pdf'));
     color: var(--cyan-text);
     text-decoration: none;
     white-space: nowrap;
-    box-shadow: 0 0 6px var(--cyan), inset 0 0 6px rgb(54 241 255 / 0.35);
+    box-shadow: 0 0 6px var(--cyan-glow), inset 0 0 6px var(--cyan-haze);
   }
 
   .download a:hover {
-    color: #fff;
-    box-shadow: var(--glow-frame), inset 0 0 10px rgb(54 241 255 / 0.5);
+    color: var(--strong);
+    box-shadow: var(--glow-frame), inset 0 0 10px var(--cyan-haze);
   }
 
   /* The markdown renders without scoped classes, so these reach it with :global. */
@@ -150,8 +139,8 @@ const hasPdf = existsSync(join(process.cwd(), 'public', 'resume.pdf'));
     font-weight: 400;
     font-size: var(--size-sign);
     line-height: 1.2;
-    color: var(--cyan-text);
-    text-shadow: 0 0 6px var(--cyan), 0 0 18px var(--cyan);
+    color: var(--cyan-neon);
+    text-shadow: var(--glow-sign);
   }
 
   /* A lit tube under each section sign. Static, so nothing flickers. */
@@ -211,16 +200,25 @@ const hasPdf = existsSync(join(process.cwd(), 'public', 'resume.pdf'));
     margin-top: 24px;
   }
 
+  :global(.site-header aditus-nav:is([data-aditus-compact], [data-aditus-collapsed])) .bubble {
+    display: none;
+  }
+
+  :global(:root:has(.site-header aditus-nav:is([data-aditus-compact], [data-aditus-collapsed]))) .resume > .download {
+    display: block;
+  }
+
   @media (max-width: 760px) {
     .resume {
       padding-top: 64px;
     }
 
-    .bubble {
+    /* Without Aditus (JavaScript off), go by width. */
+    :global(.site-header aditus-nav:not([data-aditus])) .bubble {
       display: none;
     }
 
-    .resume > .download {
+    :global(:root:not(:has(.site-header aditus-nav[data-aditus]))) .resume > .download {
       display: block;
     }
   }

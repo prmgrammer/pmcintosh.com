@@ -12,14 +12,13 @@
 }
 
 html {
-  color-scheme: dark;
-  background: var(--night);
+  background: var(--bg);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--night);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
   font-size: 18px;
@@ -32,14 +31,15 @@ a {
 }
 
 a:hover {
-  color: #fff;
+  color: var(--strong);
 }
 
-:focus-visible {
+/* :where() keeps this at zero specificity, so components (such as Aditus's pills) keep their own shape. */
+:where(:focus-visible) {
   outline: 2px solid var(--cyan);
   outline-offset: 4px;
   border-radius: 3px;
-  box-shadow: 0 0 14px var(--cyan);
+  box-shadow: 0 0 14px var(--cyan-glow);
 }
 
 .sr-only {
@@ -57,7 +57,34 @@ a:hover {
 .page {
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: 36px var(--page-pad) 72px;
+  padding: 18px var(--page-pad) 72px;
+}
+
+/* Pills (Aditus): the header nav, its menu button and the contact links. */
+:root {
+  --aditus-gap: 6px;
+  --aditus-height: 40px;
+  --aditus-color: var(--text);
+  --aditus-font-weight: 600;
+  --aditus-hover-border-color: var(--cyan-core);
+  --aditus-hover-background: transparent;
+  --aditus-hover-shadow: 0 0 6px var(--cyan-glow), inset 0 0 6px var(--cyan-haze);
+  --aditus-hover-color: var(--cyan-text);
+  --aditus-current-border-color: var(--cyan-fill);
+  --aditus-current-background: var(--cyan-fill);
+  --aditus-current-color: var(--bg);
+  --aditus-current-shadow: var(--glow-frame);
+  --aditus-focus-color: var(--cyan);
+  --aditus-focus-offset: 3px;
+  --aditus-extras-gap: 12px 32px;
+  --aditus-button-border-color: var(--cyan-core);
+  --aditus-button-color: var(--cyan-text);
+  --aditus-button-shadow: 0 0 6px var(--cyan-glow), inset 0 0 6px var(--cyan-haze);
+  --aditus-button-open-shadow: var(--glow-frame), inset 0 0 10px var(--cyan-haze);
+  --aditus-shade-background: var(--bg);
+  /* The shade's lower edge is a lit tube. */
+  --aditus-shade-shadow: 0 3px 0 var(--cyan-core), 0 6px 18px var(--cyan-glow);
+  --aditus-shade-height: 48px;
 }
 
 /* Custom elements are inline by default. */

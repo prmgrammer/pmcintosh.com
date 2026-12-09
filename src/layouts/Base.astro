@@ -1,14 +1,20 @@
 ---
+import 'aditus/aditus.css';
+import { headScript } from 'torreo/head';
+import ContactLinks from '../components/ContactLinks.astro';
 import '../styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
+  /** The site footer. The home page turns it off: its contact row stands in for it. */
+  footer?: boolean;
 }
 
 const {
   title = 'Paul McIntosh',
   description = 'Paul McIntosh builds the web systems hospitals run on.',
+  footer = true,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -30,42 +36,78 @@ const nav = [
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- Sets the theme before first paint, so the page never flashes the wrong one. -->
+    <script is:inline set:html={headScript} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#120C2B" />
+    <meta name="theme-color" content="#CBE5EA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#120C2B" media="(prefers-color-scheme: dark)" />
+    <!-- Without JavaScript the page follows the system theme, and the toggle can't work. -->
+    <noscript><style>torreo-toggle { display: none; }</style></noscript>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <div class="page">
       <header class="site-header">
-        <a class="wordmark" href="/">pmcintosh</a>
-        <nav aria-label="Main">
-          {
-            nav.map(({ href, label }) =>
-              href === path && hasNote ? (
-                <span class="nav-current">
-                  <a href={href} aria-current="page">
-                    {label}
-                  </a>
-                  <slot name="nav-note" />
-                </span>
-              ) : (
-                <a href={href} aria-current={href === path ? 'page' : undefined}>
-                  {label}
-                </a>
-              ),
-            )
-          }
-        </nav>
+        <a class="wordmark" href="/">
+          <!-- The p is a loose tube: it flickers on its own, more often than the rest. -->
+          <nitor-text
+            id="wordmark"
+            color="var(--cyan-glow)"
+            lit-color="var(--cyan-neon)"
+            off-color="var(--letter-off)"
+            glow="0.4"
+            loose="0">pmcintosh</nitor-text
+          >
+        </a>
+        <!-- Pills while they fit beside the wordmark, then a compact bar (the toggle goes to icons with it), then a shade behind a menu button. -->
+        <aditus-nav>
+          <nav aria-label="Main">
+            <ul>
+              {
+                nav.map(({ href, label }) => (
+                  <li>
+                    <a href={href} aria-current={href === path ? 'page' : undefined}>
+                      {label}
+                    </a>
+                    {href === path && hasNote && <slot name="nav-note" />}
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+          <torreo-toggle label="Colour theme"></torreo-toggle>
+        </aditus-nav>
       </header>
       <main id="main" tabindex="-1">
         <slot />
       </main>
+      {
+        footer && (
+          <footer class="site-footer">
+            <ContactLinks />
+          </footer>
+        )
+      }
     </div>
   </body>
 </html>
+
+<script>
+  import { setFaultInterval } from 'glyph-nitor';
+  import 'glyph-nitor/elements';
+  import { defineNav } from 'aditus/element';
+  import { setUpTheme } from '../scripts/theme';
+  import { igniteWordmark } from '../scripts/wordmark';
+
+  setUpTheme();
+  defineNav();
+  // A calmer sign: idle faults every 5 to 12 seconds instead of 2.5 to 6.5.
+  setFaultInterval(5000, 12000);
+  igniteWordmark();
+</script>
 
 <style>
   .skip {
@@ -74,7 +116,7 @@ const nav = [
     left: 12px;
     z-index: 10;
     padding: 8px 14px;
-    background: var(--night);
+    background: var(--bg);
     font-weight: 600;
     transform: translateY(-200%);
   }
@@ -91,33 +133,73 @@ const nav = [
     gap: 16px;
   }
 
+  /* Above the menu shade, so the open shade shows the wordmark with the close button. */
   .wordmark {
+    position: relative;
+    z-index: calc(var(--aditus-shade-z, 100) + 1);
     font-family: var(--font-display);
     font-size: 24px;
     text-decoration: none;
-    color: var(--cyan-text);
+    color: var(--cyan-neon);
     text-shadow: var(--glow-wordmark);
   }
 
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 28px;
-    font-size: 16px;
-    font-weight: 600;
+  /*
+   * The shade covers the top of the page behind the header row (the wordmark
+   * and the menu button stay above it) and scrolls with the page. Its links
+   * start below the header row.
+   */
+  aditus-nav {
+    --aditus-shade-padding: 86px var(--page-pad) 32px;
   }
 
-  .nav-current {
-    position: relative;
+  torreo-toggle {
+    --torreo-toggle-border-color: var(--tube-off);
+    --torreo-toggle-height: 40px;
+    --torreo-toggle-button-padding: 0 0.9em;
+    --torreo-toggle-color: var(--muted);
+    --torreo-toggle-font-weight: 600;
+    --torreo-toggle-selected-background: var(--cyan-fill);
+    --torreo-toggle-selected-color: var(--bg);
+    --torreo-toggle-focus-color: var(--cyan);
+    font-size: 14px;
   }
 
-  nav a[aria-current='page'] {
-    color: var(--cyan-text);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
+  torreo-toggle::part(selected) {
+    box-shadow: var(--glow-frame);
+  }
+
+  /* In the shade the toggle spans the width, and its three buttons share it. */
+  aditus-nav[data-aditus-collapsed] torreo-toggle::part(button) {
+    flex: 1;
+  }
+
+  /* Hold the toggle's space until its script runs, so the header doesn't shift. */
+  torreo-toggle:not(:defined) {
+    display: inline-block;
+    width: 194px;
+    height: 48px;
   }
 
   main:focus {
     outline: none;
+  }
+
+  /* A dim tube across the top, like the row tubes under the home page's projects. */
+  .site-footer {
+    position: relative;
+    margin-top: 88px;
+    padding-top: 28px;
+  }
+
+  .site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--tube-off);
   }
 </style>

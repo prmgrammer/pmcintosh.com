@@ -14,9 +14,9 @@ Software analyst with 12+ years of development experience, the last 7 building a
 
 London, ON · Aug 2019 – Present
 
-**Software Analyst** · May 2022 – Present
+**Software Analyst** · Jan 2022 – Present
 
-**Software Developer** · Aug 2019 – May 2022, promoted directly to Software Analyst
+**Software Developer** · Aug 2019 – Jan 2022, promoted directly to Software Analyst
 
 Corporate Solutions is a joint LHSC–SJHC partnership that also serves regional hospitals.
 
