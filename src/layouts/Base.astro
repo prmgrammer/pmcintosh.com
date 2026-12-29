@@ -42,6 +42,13 @@ const nav = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <!-- Advertise one ICO size so Chromium prefers the theme-aware SVG for tabs. -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon-light.svg" type="image/svg+xml" sizes="any" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="mask-icon" href="/pinned-tab.svg" color="#00869A" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#CBE5EA" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#120C2B" media="(prefers-color-scheme: dark)" />
     <!-- Without JavaScript the page follows the system theme, and the toggle can't work. -->

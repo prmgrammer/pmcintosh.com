@@ -50,13 +50,15 @@ export const neonSwitch: TransitionFunction = ({ ready, signal, addStyles }) => 
 /** Page background per theme, for the browser's own chrome. Keep in step with --bg. */
 const BACKGROUND = { light: '#CBE5EA', dark: '#120C2B' } as const;
 
-/** Create the theme controller, register the toggle and keep theme-color in step. */
+/** Keep the browser colour and tab icon in sync with the reader's theme choice. */
 export function setUpTheme(): void {
   const theme = createTheme({ transition: neonSwitch });
   defineToggle({ theme });
   const metas = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
+  const icons = document.querySelectorAll<HTMLLinkElement>('link[rel="icon"][media]');
   const paint = (effective: 'light' | 'dark'): void => {
     for (const meta of metas) meta.content = BACKGROUND[effective];
+    for (const icon of icons) icon.href = effective === 'light' ? '/favicon-light.svg' : '/favicon.svg';
   };
   paint(theme.effective);
   theme.subscribe(({ effective }) => paint(effective));
