@@ -1,0 +1,26 @@
+{
+  "name": "pmcintosh.com",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Source for pmcintosh.com",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/tilt-neon": "^5.3.1",
+    "astro": "^7.4.14",
+    "glyph-nitor": "^0.2.0",
+    "aditus": "^0.1.0",
+    "torreo": "^0.3.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

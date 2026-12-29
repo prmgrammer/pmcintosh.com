@@ -1,0 +1,395 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content } from '../content/resume.md';
+---
+
+<Base
+  title="Resume · Paul McIntosh"
+  description="Resume of Paul McIntosh, software analyst and full-stack web developer."
+>
+  <a slot="nav-note" class="bubble" href="/resume.pdf" download="Paul-McIntosh-Resume.pdf">
+    Download PDF
+  </a>
+  <article class="resume">
+    <p class="download">
+      <a href="/resume.pdf" download="Paul-McIntosh-Resume.pdf">
+        Download PDF
+      </a>
+    </p>
+    <Content />
+  </article>
+</Base>
+
+<style>
+  /*
+   * With the full nav pills, the download hangs off the Resume pill as a
+   * speech bubble. Once the nav goes compact or folds into the menu shade, it's
+   * a button under the contact line instead. Aditus marks its layout on the
+   * header's aditus-nav; without JavaScript, the 760px rule below decides. Only
+   * one of the two is displayed at a time, so assistive tech only ever finds one.
+   */
+  .bubble {
+    position: absolute;
+    top: calc(100% + 16px);
+    left: 50%;
+    padding: 8px 16px;
+    border: 2px solid var(--cyan-core);
+    border-radius: 3px;
+    background: var(--bg);
+    color: var(--cyan-text);
+    font-size: 15px;
+    text-decoration: none;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    /* drop-shadow follows the outline, tail included. */
+    filter: drop-shadow(0 0 3px var(--cyan-glow)) drop-shadow(0 0 8px var(--cyan-haze));
+  }
+
+  /* The tail: a square turned 45°, its lower half hiding the bubble's top border. */
+  .bubble::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border-top: 2px solid var(--cyan-core);
+    border-left: 2px solid var(--cyan-core);
+    border-top-left-radius: 2px;
+    background: var(--bg);
+    transform: rotate(45deg);
+  }
+
+  .bubble:hover {
+    color: var(--strong);
+    filter: drop-shadow(0 0 4px var(--cyan-glow)) drop-shadow(0 0 12px var(--cyan-glow));
+  }
+
+  /*
+   * A single-column grid so the mobile button can be placed under the contact
+   * line. Grid margins don't collapse, so only top margins are used.
+   */
+  .resume {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 800px;
+    padding: 88px 0 0;
+  }
+
+  .resume > .download {
+    display: none;
+    grid-row: 4;
+    justify-self: start;
+    margin: 24px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .download a {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 2px solid var(--cyan-core);
+    border-radius: 3px;
+    color: var(--cyan-text);
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 0 6px var(--cyan-glow), inset 0 0 6px var(--cyan-haze);
+  }
+
+  .download a:hover {
+    color: var(--strong);
+    box-shadow: var(--glow-frame), inset 0 0 10px var(--cyan-haze);
+  }
+
+  /* The markdown renders without scoped classes, so these reach it with :global. */
+  .resume :global(h1) {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 1.05;
+    color: var(--letter-on);
+    text-shadow: var(--glow-letter);
+  }
+
+  /* Title line */
+  .resume :global(h1 + p) {
+    margin: 20px 0 0;
+    font-size: 20px;
+    color: var(--cyan-text);
+  }
+
+  .resume :global(h1 + p strong) {
+    font-weight: 600;
+  }
+
+  /* Contact line */
+  .resume :global(h1 + p + p) {
+    margin: 8px 0 0;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  .resume :global(h2) {
+    position: relative;
+    margin: 72px 0 0;
+    padding-bottom: 12px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--size-sign);
+    line-height: 1.2;
+    color: var(--cyan-neon);
+    text-shadow: var(--glow-sign);
+  }
+
+  /* A lit tube under each section sign. Static, so nothing flickers. */
+  .resume :global(h2)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--cyan-core);
+    box-shadow: var(--glow-frame);
+    pointer-events: none;
+  }
+
+  .resume :global(h3) {
+    margin: 48px 0 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  /* Keep the dates beside their role or school on wide screens. */
+  .resume :global(p:has(> strong + em)) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1em;
+    margin: 6px 0 0;
+  }
+
+  .resume :global(p > strong + em) {
+    color: var(--muted);
+    font-size: .92em;
+    font-style: normal;
+  }
+
+  .resume :global(h3 + p:has(> em:only-child)) {
+    color: var(--muted);
+    font-size: .95em;
+    margin-top: 2px;
+  }
+
+  .resume :global(#education-and-training ~ p:has(> strong + em) + p) {
+    margin-top: 2px;
+  }
+
+  .resume :global(#education-and-training ~ p + p:has(> strong + em)) {
+    margin-top: 1em;
+  }
+
+  .resume :global(h4) {
+    margin: 28px 0 0;
+    color: var(--text);
+    font-size: 1.05em;
+  }
+
+  .resume :global(p) {
+    margin: 16px 0 0;
+    color: var(--body);
+    text-wrap: pretty;
+  }
+
+  .resume :global(strong) {
+    color: var(--text);
+  }
+
+  .resume :global(ul) {
+    margin: 12px 0 0;
+    padding-left: 1.2em;
+    color: var(--body);
+  }
+
+  .resume :global(li) {
+    margin-top: 10px;
+    text-wrap: pretty;
+  }
+
+  .resume :global(li::marker) {
+    color: var(--tube);
+  }
+
+  .resume :global(#technical-skills + ul) {
+    list-style: none;
+    padding: 0;
+  }
+
+  .resume :global(#technical-skills + ul li) {
+    display: grid;
+    grid-template-columns: 11.5em minmax(0, 1fr);
+  }
+
+  /* After the rules above so it wins: the gap under each section sign. */
+  .resume :global(h2 + *), .resume :global(#education-and-training + p) {
+    margin-top: 24px;
+  }
+
+  :global(.site-header aditus-nav:is([data-aditus-compact], [data-aditus-collapsed])) .bubble {
+    display: none;
+  }
+
+  :global(:root:has(.site-header aditus-nav:is([data-aditus-compact], [data-aditus-collapsed]))) .resume > .download {
+    display: block;
+  }
+
+  @media screen and (max-width: 760px) {
+    .resume {
+      padding-top: 64px;
+    }
+
+    .resume :global(#technical-skills + ul li) {
+      grid-template-columns: 1fr;
+    }
+
+    /* Without Aditus (JavaScript off), go by width. */
+    :global(.site-header aditus-nav:not([data-aditus])) .bubble {
+      display: none;
+    }
+
+    :global(:root:not(:has(.site-header aditus-nav[data-aditus]))) .resume > .download {
+      display: block;
+    }
+  }
+
+  @media screen and (max-width: 560px) {
+    .resume :global(p:has(> strong + em)) {
+      flex-direction: column;
+      margin-top: .8em;
+    }
+  }
+
+  @media print {
+    @page {
+      size: letter;
+      margin: .62in .74in .77in;
+      @bottom-left {
+        content: 'Paul McIntosh   /   pmcintosh.com';
+        font: 9pt 'Open Sans', Arial, sans-serif;
+        color: #465f67;
+      }
+      @bottom-right {
+        content: counter(page) '   /   ' counter(pages);
+        font: 9pt 'Open Sans', Arial, sans-serif;
+        color: #465f67;
+      }
+    }
+
+    :global(.site-header), :global(.site-footer), :global(body > footer),
+    .bubble, .resume > .download, .resume :global(h2)::after {
+      display: none !important;
+    }
+
+    :global(html), :global(body), :global(.page), :global(main), .resume {
+      display: block;
+      width: auto;
+      max-width: none;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      background: white;
+    }
+
+    .resume {
+      --text: #162f3b;
+      --body: #202f36;
+      --muted: #415963;
+      --tube: #097073;
+      font: 11.5pt/1.45 'Open Sans', Arial, sans-serif;
+    }
+
+    .resume :global(h1), .resume :global(h2) {
+      font-family: Georgia, 'Noto Serif', serif;
+      color: var(--text);
+      text-shadow: none;
+    }
+
+    .resume :global(h1) {
+      font-size: 32pt;
+      letter-spacing: -.03em;
+    }
+
+    .resume :global(h1 + p) {
+      margin-top: 6pt;
+      font-size: 13pt;
+    }
+
+    .resume :global(h1 + p strong), .resume :global(a) {
+      color: #006568;
+      text-decoration: none;
+    }
+
+    .resume :global(h1 + p + p) {
+      margin-top: 4pt;
+      font-size: 10.5pt;
+    }
+
+    .resume :global(h1 + p + p + p) {
+      margin-top: 17pt;
+      font-size: 12pt;
+    }
+
+    .resume :global(h2) {
+      position: static;
+      margin: 21pt 0 0;
+      padding-bottom: 5pt;
+      font-size: 17pt;
+      border-bottom: 1pt solid #50888c;
+    }
+
+    .resume :global(#earlier-experience) {
+      break-before: page;
+      margin-top: 0;
+    }
+
+    .resume :global(h3) {
+      font-size: 14pt;
+      font-weight: 700;
+    }
+
+    .resume :global(h4) {
+      margin-top: 15pt;
+      color: #006568;
+      font-size: 11.5pt;
+    }
+
+    .resume :global(h2, h3, h4) {
+      break-after: avoid;
+    }
+
+    .resume :global(p), .resume :global(ul) {
+      margin: 8pt 0 0;
+    }
+
+    .resume :global(h2 + *), .resume :global(#education-and-training + p) {
+      margin-top: 10pt;
+    }
+
+    .resume :global(li) {
+      margin-top: 6pt;
+      padding-left: 3pt;
+      break-inside: avoid;
+    }
+
+    .resume :global(#technical-skills + ul li) {
+      margin-top: 4pt;
+      padding: 0;
+    }
+  }
+</style>
